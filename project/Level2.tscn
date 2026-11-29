@@ -322,13 +322,11 @@ scale = Vector2(2.9064863, -2.431362)
 texture = SubResource("ImageTexture_psxy2")
 metadata/_edit_use_anchors_ = true
 
-[node name="LevelExit" parent="." unique_id=1691174454]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelExit" unique_id=1776025251]
+[node name="LevelExit#CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1776025251]
 position = Vector2(10188, 229)
 shape = SubResource("RectangleShape2D_wwdpc")
 
-[node name="ColorRect" type="ColorRect" parent="LevelExit/CollisionShape2D" unique_id=1199796223]
+[node name="LevelExit_CollisionShape2D#ColorRect" type="ColorRect" parent="LevelExit#CollisionShape2D" unique_id=1199796223]
 offset_left = -17.0
 offset_top = -62.0
 offset_right = 15.0
