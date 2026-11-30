@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://1qt1g48rfkdx"]
 
-[ext_resource type="Texture2D" uid="uid://crco35cjuda6p" path="res://Textures/BG1.bmp" id="1_kyxg0"]
+[ext_resource type="Texture2D" uid="uid://clt3tkw3ga48a" path="res://Textures/BGNight.png" id="1_mc20k"]
+[ext_resource type="Texture2D" uid="uid://cc86ld7ns7ko3" path="res://Textures/01_idle_or_pose.png" id="2_mc20k"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_at54w"]
 
@@ -11,12 +12,8 @@ size = Vector2(1923.999, 20.017792)
 
 [sub_resource type="ImageTexture" id="ImageTexture_xky3f"]
 
-[sub_resource type="ImageTexture" id="ImageTexture_kp3et"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kyxg0"]
 size = Vector2(32, 64)
-
-[sub_resource type="ImageTexture" id="ImageTexture_dwyiq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mc20k"]
 size = Vector2(116.5, 96.5)
@@ -208,15 +205,16 @@ shape = SubResource("RectangleShape2D_ma5b5")
 position = Vector2(9975, 370)
 scale = Vector2(0.11904351, -9.129181)
 
-[node name="TextureRect" type="TextureRect" parent="StaticBody2D12" unique_id=2014741653]
+[node name="TextureRect" type="ColorRect" parent="StaticBody2D12" unique_id=911972801]
 offset_left = 1924.2024
 offset_right = 1964.2024
 offset_bottom = 40.0
 scale = Vector2(-48.104412, 0.4999903)
-texture = SubResource("ImageTexture_at54w")
+color = Color(0.12591085, 0.12591085, 0.12591082, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D12" unique_id=1546694960]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -246,42 +244,14 @@ z_index = -3
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(-5.451553, 5.7933054)
-texture = ExtResource("1_kyxg0")
+texture = ExtResource("1_mc20k")
 expand_mode = 1
-
-[node name="BG2" type="Sprite2D" parent="." unique_id=578186493]
-visible = false
-z_index = -2
-position = Vector2(0, 0.00012207031)
-scale = Vector2(-46.784367, 4.660553)
-
-[node name="TextureRect" type="TextureRect" parent="BG2" unique_id=1577833522]
-z_index = -2
-offset_right = 40.84601
-offset_bottom = 40.0
-scale = Vector2(-5.3381696, 5.7932854)
-texture = SubResource("ImageTexture_kp3et")
-expand_mode = 1
-
-[node name="BG3" type="Sprite2D" parent="." unique_id=1089941916]
-visible = false
-z_index = -1
-position = Vector2(0, 0.00012207031)
-scale = Vector2(-46.784367, 4.660553)
-
-[node name="TextureRect" type="TextureRect" parent="BG3" unique_id=1361151016]
-z_index = -1
-offset_left = 0.021374661
-offset_top = -2.6192236e-05
-offset_right = 41.167805
-offset_bottom = 39.999973
-scale = Vector2(-5.2997136, 5.7933264)
-texture = SubResource("ImageTexture_kp3et")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=402726441]
 position = Vector2(189, 543)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=353909226]
+visible = false
 shape = SubResource("RectangleShape2D_kyxg0")
 
 [node name="TextureRect" type="TextureRect" parent="Player" unique_id=962155191]
@@ -290,7 +260,9 @@ offset_top = 32.999996
 offset_right = 24.0
 offset_bottom = 73.0
 scale = Vector2(0.7989919, -1.5976127)
-texture = SubResource("ImageTexture_dwyiq")
+texture = ExtResource("2_mc20k")
+expand_mode = 1
+flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="Carryable" type="RigidBody2D" parent="." unique_id=843195919]
