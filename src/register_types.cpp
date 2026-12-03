@@ -9,6 +9,9 @@
 #include "carryable.h"
 #include "level_exit.h"
 #include "hook_point.h"
+#include "damage_zone.h"
+#include "main_menu.h"
+#include "level_between.h"
 
 using namespace godot;
 
@@ -21,6 +24,9 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 	GDREGISTER_CLASS(Carryable);
 	GDREGISTER_CLASS(LevelExit);
 	GDREGISTER_CLASS(HookPoint);
+	GDREGISTER_CLASS(DamageZone);
+	GDREGISTER_CLASS(MainMenu);
+	GDREGISTER_CLASS(LevelBetween);
 }
 
 void uninitialize_gdextension_types(ModuleInitializationLevel p_level) {

@@ -20,9 +20,6 @@ size = Vector2(116.5, 96.5)
 
 [sub_resource type="ImageTexture" id="ImageTexture_cove1"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cove1"]
-size = Vector2(30, 124)
-
 [node name="Level1" type="Node2D" unique_id=537222864]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2076137391]
@@ -247,7 +244,7 @@ scale = Vector2(-5.451553, 5.7933054)
 texture = ExtResource("1_mc20k")
 expand_mode = 1
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=402726441]
+[node name="Player" type="Player" parent="." unique_id=1533767596]
 position = Vector2(189, 543)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=353909226]
@@ -265,7 +262,7 @@ expand_mode = 1
 flip_v = true
 metadata/_edit_use_anchors_ = true
 
-[node name="Carryable" type="RigidBody2D" parent="." unique_id=843195919]
+[node name="Carryable" type="Carryable" parent="." unique_id=182679140]
 visibility_layer = 16
 position = Vector2(1066, 691)
 
@@ -281,7 +278,7 @@ scale = Vector2(2.9064863, -2.431362)
 texture = SubResource("ImageTexture_cove1")
 metadata/_edit_use_anchors_ = true
 
-[node name="Carryable2" type="RigidBody2D" parent="." unique_id=1592755226]
+[node name="Carryable2" type="Carryable" parent="." unique_id=1911520239]
 visibility_layer = 16
 position = Vector2(3212, 523)
 
@@ -297,7 +294,7 @@ scale = Vector2(2.9064863, -2.431362)
 texture = SubResource("ImageTexture_cove1")
 metadata/_edit_use_anchors_ = true
 
-[node name="Carryable3" type="RigidBody2D" parent="." unique_id=43553023]
+[node name="Carryable3" type="Carryable" parent="." unique_id=827471946]
 visibility_layer = 16
 position = Vector2(6605, 692)
 
@@ -313,7 +310,7 @@ scale = Vector2(2.9064863, -2.431362)
 texture = SubResource("ImageTexture_cove1")
 metadata/_edit_use_anchors_ = true
 
-[node name="Carryable4" type="RigidBody2D" parent="." unique_id=176248571]
+[node name="Carryable4" type="Carryable" parent="." unique_id=1005964719]
 visibility_layer = 16
 position = Vector2(7204, 692)
 
@@ -329,9 +326,8 @@ scale = Vector2(2.9064863, -2.431362)
 texture = SubResource("ImageTexture_cove1")
 metadata/_edit_use_anchors_ = true
 
-[node name="LevelExit#CollisionShape2D" type="CollisionShape2D" parent="." unique_id=559413459]
+[node name="LevelExit#CollisionShape2D" type="LevelExit" parent="." unique_id=1007630042]
 position = Vector2(9959, 307)
-shape = SubResource("RectangleShape2D_cove1")
 
 [node name="LevelExit_CollisionShape2D#ColorRect" type="ColorRect" parent="LevelExit#CollisionShape2D" unique_id=263995365]
 offset_left = -17.0

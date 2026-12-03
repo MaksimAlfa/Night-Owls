@@ -3,6 +3,7 @@
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/classes/scene_tree.hpp>
+#include "level_between.h"
 
 using namespace godot;
 
@@ -39,11 +40,12 @@ void LevelExit::_ready() {
 }
 
 void LevelExit::_on_body_entered(Node2D *body) {
-    // Проверяем, что в дверь зашел именно Player (а не случайно залетевшая коробка)
     Player *player = Object::cast_to<Player>(body);
     if (player != nullptr && !next_scene_path.is_empty()) {
-        // Отложенно меняем сцену (call_deferred безопаснее во время расчетов физики)
-        get_tree()->call_deferred("change_scene_to_file", next_scene_path);
+        // Сохраняем следующий уровень в статическую переменную C++
+        LevelBetween::next_level_path = next_scene_path.utf8().get_data();
+        // Переходим на экран между уровнями
+        get_tree()->call_deferred("change_scene_to_file", "res://level_between.tscn");
     }
 }
 

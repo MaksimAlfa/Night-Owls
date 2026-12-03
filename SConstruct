@@ -36,6 +36,9 @@ Run the following command to download godot-cpp:
     sys.exit(1)
 
 env = SConscript("godot-cpp/SConstruct", {"api_version": 4.3, "env": env, "customs": customs})
+if env["platform"] == "windows":
+    env.Append(LINKFLAGS=["-static", "-static-libgcc", "-static-libstdc++"])
+
 
 env.Append(CPPPATH=["src/"])
 sources = Glob("src/*.cpp")

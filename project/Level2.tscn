@@ -20,9 +20,6 @@ size = Vector2(116.5, 96.5)
 
 [sub_resource type="ImageTexture" id="ImageTexture_psxy2"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wwdpc"]
-size = Vector2(30, 124)
-
 [node name="Level2" type="Node2D" unique_id=58395155]
 
 [node name="BG1" type="Sprite2D" parent="." unique_id=495481098]
@@ -241,7 +238,8 @@ visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=250601780]
+[node name="Player" type="Player" parent="." unique_id=1662904345]
+gravity = 1000.0
 position = Vector2(198, 784)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1549871947]
@@ -259,7 +257,7 @@ expand_mode = 1
 flip_v = true
 metadata/_edit_use_anchors_ = true
 
-[node name="Carryable" type="RigidBody2D" parent="." unique_id=762284194]
+[node name="Carryable" type="Carryable" parent="." unique_id=688770798]
 visibility_layer = 16
 position = Vector2(2567, 535)
 
@@ -275,7 +273,7 @@ scale = Vector2(2.9064863, -2.431362)
 texture = SubResource("ImageTexture_psxy2")
 metadata/_edit_use_anchors_ = true
 
-[node name="Carryable2" type="RigidBody2D" parent="." unique_id=431163719]
+[node name="Carryable2" type="Carryable" parent="." unique_id=1883729879]
 visibility_layer = 16
 position = Vector2(7558, 766)
 
@@ -291,9 +289,8 @@ scale = Vector2(2.9064863, -2.431362)
 texture = SubResource("ImageTexture_psxy2")
 metadata/_edit_use_anchors_ = true
 
-[node name="LevelExit#CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1776025251]
+[node name="LevelExit#CollisionShape2D" type="LevelExit" parent="." unique_id=133576644]
 position = Vector2(10188, 229)
-shape = SubResource("RectangleShape2D_wwdpc")
 
 [node name="LevelExit_CollisionShape2D#ColorRect" type="ColorRect" parent="LevelExit#CollisionShape2D" unique_id=1199796223]
 offset_left = -17.0
@@ -301,3 +298,12 @@ offset_top = -62.0
 offset_right = 15.0
 offset_bottom = 63.0
 color = Color(0.91803324, 0.80128264, 3.85046e-07, 1)
+
+[node name="HookPoint" type="HookPoint" parent="." unique_id=1851697873]
+position = Vector2(1340, 537)
+
+[node name="HookPoint2" type="HookPoint" parent="." unique_id=927405835]
+position = Vector2(5460, 273)
+
+[node name="HookPoint3" type="HookPoint" parent="." unique_id=1962738013]
+position = Vector2(9331, 245)

@@ -38,6 +38,13 @@ void Player::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_gravity"), &Player::get_gravity);
     ClassDB::bind_method(D_METHOD("set_gravity", "p_gravity"), &Player::set_gravity);
     ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "gravity"), "set_gravity", "get_gravity");
+
+    ClassDB::bind_method(D_METHOD("get_max_health"), &Player::get_max_health);
+    ClassDB::bind_method(D_METHOD("set_max_health", "p_hp"), &Player::set_max_health);
+    ADD_PROPERTY(PropertyInfo(Variant::INT, "max_health"), "set_max_health", "get_max_health");
+
+    ClassDB::bind_method(D_METHOD("take_damage", "amount"), &Player::take_damage);
+    ClassDB::bind_method(D_METHOD("get_current_health"), &Player::get_current_health);
 }
 
 Player::Player() {}
@@ -47,6 +54,8 @@ void Player::_ready() {
     if (Engine::get_singleton()->is_editor_hint()) {
         return;
     }
+
+    current_health = max_health;
 
     // Игрок находится на 2-м слое, а сталкивается с 1-м (пол) и 3-м (коробки) слоями:
     set_collision_layer(2);
@@ -66,7 +75,6 @@ void Player::_ready() {
     rope_line->set_visible(false);
     add_child(rope_line);
 
-
     CollisionShape2D *player_col = get_node<CollisionShape2D>("CollisionShape2D");
 
     if (player_col != nullptr) {
@@ -76,7 +84,7 @@ void Player::_ready() {
         player_size = rect->get_size(); // Получаем точные ширину (x) и высоту (y)!
     }
     }
-
+    
     CollisionShape2D *body_col = memnew(CollisionShape2D);
     body_col->set_position(Vector2(0.0, 10.0));
 
@@ -103,6 +111,8 @@ void Player::_ready() {
     hold_point = memnew(Marker2D);
     hold_point->set_position(Vector2(0.0, -player_size.y/2));
     add_child(hold_point);
+
+    anim_sprite = get_node<AnimatedSprite2D>("AnimatedSprite2D");
 
 }
 
@@ -301,6 +311,25 @@ void Player::_physics_process(double delta) {
 
     set_velocity(velocity);
     move_and_slide();
+
+    if (anim_sprite != nullptr) {
+    // Отражаем спрайт по горизонтали, если игрок смотрит влево
+    if (facing_direction.x != 0.0) {
+        anim_sprite->set_flip_h(facing_direction.x < 0.0);
+    }
+
+    // Выбираем нужную анимацию по текущему состоянию
+    if (dash_timer > 0.0) { // Используй свою переменную активного таймера рывка
+        anim_sprite->play("dash");
+    } else if (!is_on_floor()) {
+        anim_sprite->play("jump");
+    } else if (Math::abs((double)velocity.x) > 10.0) {
+        anim_sprite->play("run");
+    } else {
+        anim_sprite->play("idle");
+    }
+}
+
 }
 
 void Player::set_speed(const double p_speed) { speed = p_speed; }
@@ -314,6 +343,10 @@ double Player::get_dash_cooldown() const { return dash_cooldown; }
 
 void Player::set_gravity(const double p_gravity) { gravity = p_gravity;};
 double Player::get_gravity() const { return gravity;};
+
+void Player::set_max_health(int p_hp) { max_health = p_hp; current_health = p_hp; }
+int Player::get_max_health() const { return max_health; }
+int Player::get_current_health() const { return current_health; }
 
 void Player::try_pick_up_box() {
     if (grab_area == nullptr) {
@@ -421,5 +454,14 @@ void Player::release_hook() {
     if (v.y > -200.0) {
         v.y -= 150.0;
         set_velocity(v);
+    }
+}
+
+void Player::take_damage(int amount) {
+    current_health -= amount;
+    if (current_health <= 0) {
+        current_health = 0;
+        // При смерти перезагружаем текущий уровень
+        get_tree()->call_deferred("reload_current_scene");
     }
 }
