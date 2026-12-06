@@ -11,6 +11,8 @@
 #include <godot_cpp/classes/marker2d.hpp>
 #include <godot_cpp/classes/line2d.hpp>
 #include <godot_cpp/classes/camera2d.hpp>
+#include <godot_cpp/classes/animated_sprite2d.hpp>
+
 
 #include "carryable.h"
 #include "hook_point.h"
@@ -21,6 +23,10 @@ class Player : public CharacterBody2D {
     GDCLASS(Player, CharacterBody2D)
 
 private:
+    AnimatedSprite2D *anim_sprite = nullptr;
+
+    int max_health = 100;
+    int current_health = 100;
     Vector2 player_size = Vector2(64.0, 64.0);
 
     double air_acceleration = 1000.0; // Ускорение подруливания в воздухе (пикс/сек²)
@@ -67,6 +73,11 @@ protected:
 public:
     Player();
     ~Player();
+
+    void take_damage(int amount);
+    void set_max_health(int p_hp);
+    int get_max_health() const;
+    int get_current_health() const;
 
     void _ready() override;
     void _physics_process(double delta) override;
