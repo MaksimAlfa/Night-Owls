@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cwc6mjnsadqqf"]
 
+[ext_resource type="Script" uid="uid://bdliub6nb1sgx" path="res://camera.gd" id="1_gp5y5"]
 [ext_resource type="Texture2D" uid="uid://bmq4oysl8td5" path="res://Textures/skyline_background_1.png" id="1_h8oof"]
 [ext_resource type="Texture2D" uid="uid://bo82v1vjqumlq" path="res://Textures/crate_01.png" id="2_nqeel"]
 [ext_resource type="Texture2D" uid="uid://cxyalwm3vepso" path="res://Textures/building_narrow_01.png" id="3_u5lf4"]
@@ -92,7 +93,9 @@ animations = [{
 "speed": 6.0
 }]
 
-[node name="Level3" type="Node2D" unique_id=1437681834]
+[node name="Level3" type="Node2D" unique_id=1437681834 node_paths=PackedStringArray("camera_bounds")]
+script = ExtResource("1_gp5y5")
+camera_bounds = NodePath("ReferenceRect")
 
 [node name="BG1" type="Sprite2D" parent="." unique_id=1811548812]
 z_index = -3
@@ -404,6 +407,7 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_7swbh")
 
 [node name="LevelExit" type="LevelExit" parent="." unique_id=376031374]
+next_scene_path = "uid://cvanbewcp0wwt"
 position = Vector2(10032, 455)
 
 [node name="LevelExit#CollisionShape2D" type="CollisionShape2D" parent="LevelExit" unique_id=1712279523]
@@ -495,7 +499,6 @@ position = Vector2(5236, 2067.9998)
 scale = Vector2(28.237473, 10.031378)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone" unique_id=1741173258]
-visible = false
 position = Vector2(-0.5, 0.25)
 shape = SubResource("RectangleShape2D_8d7kt")
 
@@ -513,3 +516,19 @@ position = Vector2(0, -2.670288e-05)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_ulu3c")
 animation = &"idle"
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1613800013]
+offset_left = 3.0
+offset_top = 9.0
+offset_right = 43.0
+offset_bottom = 49.0
+scale = Vector2(257.60434, 27.002487)
+
+[node name="DamageZone2" type="DamageZone" parent="." unique_id=652489427]
+damage = 10000000
+position = Vector2(3031.0002, 635)
+scale = Vector2(0.63017696, 1.1146109)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone2" unique_id=2035335026]
+position = Vector2(-0.5, 0.25)
+shape = SubResource("RectangleShape2D_8d7kt")
