@@ -1,8 +1,16 @@
 [gd_scene format=3 uid="uid://f3mfcgjj7ey4"]
 
+[ext_resource type="Script" uid="uid://bdliub6nb1sgx" path="res://camera.gd" id="1_46pvi"]
 [ext_resource type="Texture2D" uid="uid://c1wyc038afdqs" path="res://Textures/BGHouse.png" id="1_q04gf"]
-[ext_resource type="Texture2D" uid="uid://cc86ld7ns7ko3" path="res://Textures/01_idle_or_pose.png" id="2_q04gf"]
+[ext_resource type="Texture2D" uid="uid://cfcdvcvpg7s0w" path="res://assets/textures_player/08_extra_effect.png" id="3_3453u"]
 [ext_resource type="Texture2D" uid="uid://bo82v1vjqumlq" path="res://Textures/crate_01.png" id="3_s8dg4"]
+[ext_resource type="Texture2D" uid="uid://b6uxmklv0ebwb" path="res://assets/textures_player/01_idle_or_pose.png" id="4_46pvi"]
+[ext_resource type="Texture2D" uid="uid://1nqyaef12pt1" path="res://assets/textures_player/07_jump.png" id="5_fvkd4"]
+[ext_resource type="Texture2D" uid="uid://daqvlc1mhuj6l" path="res://assets/textures_player/02_run.png" id="6_pj4lr"]
+[ext_resource type="Texture2D" uid="uid://djn35gg5wpuu4" path="res://assets/textures_player/04_run.png" id="7_00xh1"]
+[ext_resource type="Texture2D" uid="uid://dqbjlt3ivjgxc" path="res://assets/textures_player/06_run.png" id="8_8tfmj"]
+[ext_resource type="Texture2D" uid="uid://dpxag6d35bgxx" path="res://assets/textures_player/05_run.png" id="9_jw1dd"]
+[ext_resource type="Texture2D" uid="uid://b8pm1ua04c5rm" path="res://assets/textures_player/03_run.png" id="10_0xt02"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ex07k"]
 size = Vector2(1923.999, 20.017792)
@@ -13,16 +21,68 @@ size = Vector2(1923.999, 20.017792)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8mrap"]
 size = Vector2(1923.999, 20.017792)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q04gf"]
-size = Vector2(32, 64)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s8dg4"]
 size = Vector2(116.5, 96.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wwdpc"]
 size = Vector2(30, 124)
 
-[node name="Level2" type="Node2D" unique_id=58395155]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6faey"]
+size = Vector2(429, 198.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q0xi3"]
+size = Vector2(47.5, 58)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nwnlh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3453u")
+}],
+"loop": 1,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_46pvi")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_fvkd4")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_pj4lr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_00xh1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_8tfmj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_jw1dd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0xt02")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 6.0
+}]
+
+[node name="Level2" type="Node2D" unique_id=58395155 node_paths=PackedStringArray("camera_bounds")]
+script = ExtResource("1_46pvi")
+camera_bounds = NodePath("ReferenceRect")
 
 [node name="BG1" type="Sprite2D" parent="." unique_id=495481098]
 z_index = -3
@@ -42,6 +102,7 @@ position = Vector2(-384, 1558)
 scale = Vector2(0.1990435, -95.009186)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ограничение слева" unique_id=1387399235]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_ex07k")
 
@@ -50,6 +111,7 @@ position = Vector2(10204, 1558)
 scale = Vector2(0.1990435, -95.009186)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ограничение справа" unique_id=2104114616]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_psxy2")
 
@@ -66,6 +128,7 @@ color = Color(0.35906893, 0.35906914, 0.35906908, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=262441244]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
 
@@ -82,6 +145,7 @@ color = Color(0.35906893, 0.35906914, 0.35906908, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1167421717]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
 
@@ -98,6 +162,7 @@ color = Color(0.35906893, 0.35906914, 0.35906908, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1900028035]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
 
@@ -114,6 +179,7 @@ color = Color(0.35906893, 0.35906914, 0.35906908, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=399598602]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
 
@@ -130,6 +196,7 @@ color = Color(0.35906893, 0.35906914, 0.35906908, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=2119553505]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
 
@@ -146,6 +213,7 @@ color = Color(0.35906893, 0.35906914, 0.35906908, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6" unique_id=818702354]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
 
@@ -162,6 +230,7 @@ color = Color(0.35906893, 0.35906914, 0.35906908, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7" unique_id=1470853370]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
 
@@ -178,6 +247,7 @@ color = Color(0.35906893, 0.35906914, 0.35906908, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D8" unique_id=2067687782]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
 
@@ -194,6 +264,7 @@ color = Color(0.35906893, 0.35906914, 0.35906908, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D9" unique_id=134391087]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
 
@@ -210,6 +281,7 @@ color = Color(0.35906893, 0.35906914, 0.35906908, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D10" unique_id=1102927780]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
 
@@ -226,32 +298,16 @@ color = Color(0.35906893, 0.35906914, 0.35906908, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D11" unique_id=372444994]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_8mrap")
-
-[node name="Player" type="Player" parent="." unique_id=1179651064]
-jump_velocity = -800.0
-position = Vector2(198, 784)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1549871947]
-shape = SubResource("RectangleShape2D_q04gf")
-
-[node name="TextureRect" type="TextureRect" parent="Player" unique_id=2122509576]
-offset_left = -16.0
-offset_top = 32.999996
-offset_right = 24.0
-offset_bottom = 73.0
-scale = Vector2(0.7989919, -1.5976127)
-texture = ExtResource("2_q04gf")
-expand_mode = 1
-flip_v = true
-metadata/_edit_use_anchors_ = true
 
 [node name="Carryable" type="Carryable" parent="." unique_id=1170569664]
 visibility_layer = 16
 position = Vector2(2567, 535)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Carryable" unique_id=828226268]
+visible = false
 shape = SubResource("RectangleShape2D_s8dg4")
 
 [node name="TextureRect" type="TextureRect" parent="Carryable" unique_id=384296045]
@@ -268,6 +324,7 @@ visibility_layer = 16
 position = Vector2(7558, 766)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Carryable2" unique_id=266745666]
+visible = false
 shape = SubResource("RectangleShape2D_s8dg4")
 
 [node name="TextureRect" type="TextureRect" parent="Carryable2" unique_id=1249245620]
@@ -280,9 +337,11 @@ texture = ExtResource("3_s8dg4")
 metadata/_edit_use_anchors_ = true
 
 [node name="LevelExit" type="LevelExit" parent="." unique_id=1211549193]
+next_scene_path = "uid://cwc6mjnsadqqf"
 position = Vector2(10193, 259)
 
 [node name="LevelExit#CollisionShape2D" type="CollisionShape2D" parent="LevelExit" unique_id=886834213]
+visible = false
 position = Vector2(0.5185864, -0.23999023)
 scale = Vector2(0.56, 0.52000004)
 shape = SubResource("RectangleShape2D_wwdpc")
@@ -323,3 +382,34 @@ offset_top = -20.0
 offset_right = 20.0
 offset_bottom = 20.0
 color = Color(0.84313726, 0, 0, 1)
+
+[node name="DamageZone" type="DamageZone" parent="." unique_id=1445756325]
+damage = 10000000
+position = Vector2(5236, 2067.9998)
+scale = Vector2(28.237473, 10.031378)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone" unique_id=1971166499]
+visible = false
+position = Vector2(-0.5, 0.25)
+shape = SubResource("RectangleShape2D_6faey")
+
+[node name="Player2" type="Player" parent="." unique_id=1905582467]
+jump_velocity = -800.0
+dash_cooldown = 0.15
+position = Vector2(210, 785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2" unique_id=2064095467]
+shape = SubResource("RectangleShape2D_q0xi3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player2" unique_id=980172243]
+position = Vector2(0, -2.670288e-05)
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_nwnlh")
+animation = &"idle"
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1941998959]
+offset_left = 3.0
+offset_top = 9.0
+offset_right = 43.0
+offset_bottom = 49.0
+scale = Vector2(257.60434, 27.002487)

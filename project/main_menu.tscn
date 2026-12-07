@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvanbewcp0wwt"]
 
 [node name="MainMenu" type="MainMenu" unique_id=1092771807]
-first_level_path = "uid://bnr3uxy62qyf4"
+first_level_path = "uid://1qt1g48rfkdx"
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
