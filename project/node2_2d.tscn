@@ -2,6 +2,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f1f6b"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3dc7r"]
+size = Vector2(3061, 30)
+
 [node name="Node2D" type="Node2D" unique_id=699672629]
 
 [node name="Player" type="Player" parent="." unique_id=1055502391]
@@ -14,3 +17,15 @@ offset_left = -10.0
 offset_top = -9.0
 offset_right = 10.0
 offset_bottom = 10.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=968899597]
+position = Vector2(1, 1117)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1922529449]
+position = Vector2(409.5, 5)
+shape = SubResource("RectangleShape2D_3dc7r")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D/CollisionShape2D" unique_id=2062562919]
+offset_left = -1603.5
+offset_right = 1390.5
+offset_bottom = 40.0
