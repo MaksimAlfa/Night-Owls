@@ -95,6 +95,7 @@ flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1207987218]
+visible = false
 position = Vector2(961.9998, 10.012238)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -114,6 +115,7 @@ flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=222155622]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -133,6 +135,7 @@ flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1303337235]
+visible = false
 position = Vector2(962, 9.992813)
 scale = Vector2(0.9999999, 0.9999998)
 shape = SubResource("RectangleShape2D_ma5b5")
@@ -153,6 +156,7 @@ flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1878612028]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -172,6 +176,7 @@ flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=1726174606]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -191,6 +196,7 @@ flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6" unique_id=1973360239]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -210,6 +216,7 @@ flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7" unique_id=1286382589]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -229,6 +236,7 @@ flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D8" unique_id=866838673]
+visible = false
 position = Vector2(962.001, 10.008896)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -248,6 +256,7 @@ flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D9" unique_id=1442152673]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -267,6 +276,7 @@ flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D10" unique_id=1553450771]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -286,6 +296,7 @@ flip_v = true
 metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D11" unique_id=863676028]
+visible = false
 position = Vector2(981.4961, 8.694316)
 scale = Vector2(0.99529153, 0.8647162)
 shape = SubResource("RectangleShape2D_ma5b5")
@@ -295,6 +306,7 @@ position = Vector2(-384, 1558)
 scale = Vector2(0.1990435, -95.009186)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ограничение слева" unique_id=674558497]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -303,6 +315,7 @@ position = Vector2(10204, 1558)
 scale = Vector2(0.1990435, -95.009186)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ограничение справа" unique_id=2146179880]
+visible = false
 position = Vector2(962, 10)
 shape = SubResource("RectangleShape2D_ma5b5")
 
@@ -325,6 +338,7 @@ dash_cooldown = 0.15
 position = Vector2(151, 544)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1163846710]
+visible = false
 shape = SubResource("RectangleShape2D_e0n1a")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1099911707]
@@ -338,6 +352,7 @@ visibility_layer = 16
 position = Vector2(1066, 691)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Carryable" unique_id=669908697]
+visible = false
 shape = SubResource("RectangleShape2D_mc20k")
 
 [node name="TextureRect" type="TextureRect" parent="Carryable" unique_id=1852193478]
@@ -354,6 +369,7 @@ visibility_layer = 16
 position = Vector2(3212, 523)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Carryable2" unique_id=2033853124]
+visible = false
 shape = SubResource("RectangleShape2D_mc20k")
 
 [node name="TextureRect" type="TextureRect" parent="Carryable2" unique_id=393074613]
@@ -370,6 +386,7 @@ visibility_layer = 16
 position = Vector2(6605, 692)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Carryable3" unique_id=1640453706]
+visible = false
 shape = SubResource("RectangleShape2D_mc20k")
 
 [node name="TextureRect" type="TextureRect" parent="Carryable3" unique_id=474619193]
@@ -386,6 +403,7 @@ visibility_layer = 16
 position = Vector2(7242, 692)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Carryable4" unique_id=1545267847]
+visible = false
 shape = SubResource("RectangleShape2D_mc20k")
 
 [node name="TextureRect" type="TextureRect" parent="Carryable4" unique_id=2026618625]
@@ -401,6 +419,7 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(10052, 430)
 
 [node name="LevelExit#CollisionShape2D" type="CollisionShape2D" parent="LevelExit" unique_id=559413459]
+visible = false
 position = Vector2(0.5185864, -0.23999023)
 scale = Vector2(0.56, 0.52000004)
 shape = SubResource("RectangleShape2D_cove1")
@@ -458,6 +477,7 @@ position = Vector2(4876, 2072)
 scale = Vector2(28.237473, 10.031378)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone" unique_id=695612850]
+visible = false
 position = Vector2(-0.5, 0.25)
 shape = SubResource("RectangleShape2D_a2cb0")
 
