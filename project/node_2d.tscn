@@ -90,8 +90,7 @@ shape = SubResource("RectangleShape2D_f1f6b")
 position = Vector2(0, -2.670288e-05)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_f1f6b")
-animation = &"idle"
-frame_progress = 0.14299777
+animation = &"run"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1796056857]
 position = Vector2(1, 1058)

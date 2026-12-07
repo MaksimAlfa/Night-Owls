@@ -23,6 +23,8 @@ class Player : public CharacterBody2D {
     GDCLASS(Player, CharacterBody2D)
 
 private:
+    Camera2D *camera = nullptr;
+
     AnimatedSprite2D *anim_sprite = nullptr;
 
     int max_health = 100;
@@ -73,6 +75,8 @@ protected:
 public:
     Player();
     ~Player();
+
+    void set_camera_bounds(const Rect2i &bounds);
 
     void take_damage(int amount);
     void set_max_health(int p_hp);

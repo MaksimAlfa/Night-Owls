@@ -45,6 +45,8 @@ void Player::_bind_methods() {
 
     ClassDB::bind_method(D_METHOD("take_damage", "amount"), &Player::take_damage);
     ClassDB::bind_method(D_METHOD("get_current_health"), &Player::get_current_health);
+
+    ClassDB::bind_method(D_METHOD("set_camera_bounds", "bounds"), &Player::set_camera_bounds);
 }
 
 Player::Player() {}
@@ -464,4 +466,13 @@ void Player::take_damage(int amount) {
         // При смерти перезагружаем текущий уровень
         get_tree()->call_deferred("reload_current_scene");
     }
+}
+
+void Player::set_camera_bounds(const Rect2i &bounds) {
+    if (!camera) return;
+
+    camera->set_limit(SIDE_LEFT, bounds.position.x);
+    camera->set_limit(SIDE_TOP, bounds.position.y);
+    camera->set_limit(SIDE_RIGHT, bounds.get_end().x);
+    camera->set_limit(SIDE_BOTTOM, bounds.get_end().y);
 }
